@@ -1,0 +1,31 @@
+version: '3.11'
+
+services:
+  hems-hub:
+    image: hems-hub
+    container_name: hems-hub
+    build: .
+    restart: unless-stopped
+    volumes:
+      - .hub.id:/app/hub.id:ro
+    ports:
+      - ${HEMS_EXTERNAL_PORT:-9050}:${HEMS_INTERNAL_PORT:-8080}
+    environment:
+      ENVIRONMENT: "${ENVIRONMENT:-development}"
+      DEBUG: "${DEBUG:-false}"
+      MQTT_BROKER_URL: "${MQTT_BROKER_URL:-10.61.6.161}"
+      MQTT_BROKER_PORT: "${MQTT_BROKER_PORT:-80}"
+      MQTT_BROKER_PATH: "${MQTT_BROKER_PATH:-/mqtt}"
+      MQTT_USERNAME: "${MQTT_USERNAME:-null}"
+      MQTT_PASSWORD: "${MQTT_PASSWORD:-null}"
+      MQTT_KEEP_ALIVE: "${MQTT_KEEP_ALIVE:-60}"
+      MQTT_RETRY_INTERVAL: "${MQTT_RETRY_INTERVAL:-5}"
+      MQTT_TLS_ENABLE: "${MQTT_TLS_ENABLE:-false}"
+      MQTT_CLIENT_ID: "${MQTT_CLIENT_ID:-${HOSTNAME:-hems-hub}}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+      DEVICE_REGISTRY_FILE: "${DEVICE_REGISTRY_FILE:-'./devices/device_registry.json'}"
+      SCHEDULER_PUBLISH_INTERVAL: "${SCHEDULER_PUBLISH_INTERVAL:-60}"
+      SCHEDULER_HEARTBEAT_INTERVAL: "${SCHEDULER_HEARTBEAT_INTERVAL:-30}"
+
+
+
